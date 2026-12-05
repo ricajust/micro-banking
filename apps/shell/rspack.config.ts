@@ -1,4 +1,5 @@
 import { createConfig } from '@nx/angular-rspack';
+import webpackConfig from './webpack.config';
 
 export default createConfig(
   {
@@ -20,6 +21,7 @@ export default createConfig(
       styles: ['./src/styles.css'],
       devServer: {},
     },
+    rspackConfigOverrides: webpackConfig,
   },
   {
     production: {
