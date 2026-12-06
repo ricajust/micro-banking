@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { RemoteManifestService } from './core/services/remote-manifest.service';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NxWelcome } from './nx-welcome';
 
@@ -8,6 +9,14 @@ import { NxWelcome } from './nx-welcome';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
+export class App implements OnInit{
+  private readonly RemoteManifestService = inject(RemoteManifestService);
   protected title = 'shell';
+
+  ngOnInit(): void {
+    this.RemoteManifestService.getManifest().subscribe({
+      next: (manifest) => { console.log("Remote Manifest carregado: ", manifest) },
+      error: (error) => { console.error("Erro ao carregar Remote Manifest: ", error) }
+    })
+  }
 }
